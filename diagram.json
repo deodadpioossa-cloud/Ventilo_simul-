@@ -1,0 +1,223 @@
+{
+    "version": 1,
+    "author": "Ventiloconnecter",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-esp32-devkit-c-v4",
+            "id": "esp",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-relay-module",
+            "id": "relay1",
+            "top": -40,
+            "left": 210,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-relay-module",
+            "id": "relay2",
+            "top": 70,
+            "left": 210,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-relay-module",
+            "id": "relay3",
+            "top": 180,
+            "left": 210,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": -25,
+            "left": 380,
+            "attrs": {
+                "value": "220"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r2",
+            "top": 85,
+            "left": 380,
+            "attrs": {
+                "value": "220"
+            }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r3",
+            "top": 195,
+            "left": 380,
+            "attrs": {
+                "value": "220"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led1",
+            "top": -55,
+            "left": 470,
+            "attrs": {
+                "color": "green",
+                "label": "V1"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led2",
+            "top": 55,
+            "left": 470,
+            "attrs": {
+                "color": "yellow",
+                "label": "V2"
+            }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "led3",
+            "top": 165,
+            "left": 470,
+            "attrs": {
+                "color": "red",
+                "label": "V3"
+            }
+        }
+    ],
+    "connections": [
+        [
+            "esp:5V",
+            "relay1:VCC",
+            "red",
+            []
+        ],
+        [
+            "esp:5V",
+            "relay2:VCC",
+            "red",
+            []
+        ],
+        [
+            "esp:5V",
+            "relay3:VCC",
+            "red",
+            []
+        ],
+        [
+            "esp:GND.1",
+            "relay1:GND",
+            "black",
+            []
+        ],
+        [
+            "esp:GND.1",
+            "relay2:GND",
+            "black",
+            []
+        ],
+        [
+            "esp:GND.1",
+            "relay3:GND",
+            "black",
+            []
+        ],
+        [
+            "esp:2",
+            "relay1:IN",
+            "green",
+            []
+        ],
+        [
+            "esp:14",
+            "relay2:IN",
+            "orange",
+            []
+        ],
+        [
+            "esp:12",
+            "relay3:IN",
+            "purple",
+            []
+        ],
+        [
+            "esp:3V3",
+            "relay1:COM",
+            "brown",
+            []
+        ],
+        [
+            "relay1:COM",
+            "relay2:COM",
+            "brown",
+            []
+        ],
+        [
+            "relay2:COM",
+            "relay3:COM",
+            "brown",
+            []
+        ],
+        [
+            "relay1:NO",
+            "r1:1",
+            "green",
+            []
+        ],
+        [
+            "r1:2",
+            "led1:A",
+            "green",
+            []
+        ],
+        [
+            "led1:C",
+            "esp:GND.2",
+            "black",
+            []
+        ],
+        [
+            "relay2:NO",
+            "r2:1",
+            "orange",
+            []
+        ],
+        [
+            "r2:2",
+            "led2:A",
+            "orange",
+            []
+        ],
+        [
+            "led2:C",
+            "esp:GND.2",
+            "black",
+            []
+        ],
+        [
+            "relay3:NO",
+            "r3:1",
+            "red",
+            []
+        ],
+        [
+            "r3:2",
+            "led3:A",
+            "red",
+            []
+        ],
+        [
+            "led3:C",
+            "esp:GND.2",
+            "black",
+            []
+        ]
+    ],
+    "serialMonitor": {
+        "display": "auto"
+    }
+}
